@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Realtime Collaborative Canvas</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🖌️ Collaborative Canvas</h1>
+    <div class="toolbar">
+      <label>Tool:
+        <select id="tool">
+          <option value="brush">Brush</option>
+          <option value="eraser">Eraser</option>
+        </select>
+      </label>
+      <label>Color:
+        <input type="color" id="color" value="#0ea5e9" />
+      </label>
+      <label>Size:
+        <input type="range" id="size" min="1" max="48" value="6" />
+      </label>
+      <button id="undo" title="Global undo (Room)">Undo</button>
+      <button id="redo" title="Global redo (Room)">Redo</button>
+      <span class="latency" id="latency">⏱️ --ms</span>
+    </div>
+    <div class="presence">
+      <strong>Online:</strong>
+      <ul id="users"></ul>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="board"></canvas>
+    <div id="cursors" class="cursors-layer" aria-hidden="true"></div>
+  </main>
+
+  <footer class="app-footer">
+    Room: <code id="roomLabel"></code>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
